@@ -201,6 +201,46 @@ tr.row.edit-on td.ac .t::after{content:" ✎";color:var(--accent);font-weight:40
 mark{background:#FFE58A;color:#111;border-radius:2px}
 @media (prefers-reduced-motion:no-preference){.panel,.kpi{transition:border-color .15s}}
 @media print{.conav,.toplink,header.band .hbar,.filters,.row-acts,.btn,footer details{display:none!important}header.band{background:none;color:#000}header.band::after{display:none}.bandlogo{filter:brightness(.55)}.brand .upd,.eyebrow{color:#333}body{background:#fff;color:#000}.panel,.kpi,.tbl{box-shadow:none}table{min-width:0}}
+/* v8 (13 Dec): Group Strategic Steering Committee — its own password, separate from the private link */
+.vtabs{display:flex;gap:4px;padding-block:0 0;margin-top:-6px;overflow-x:auto}
+.vtab{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:9px 14px 11px;color:var(--band-mute);font-weight:700;font-size:14px;border-bottom:3px solid transparent;white-space:nowrap}
+.vtab:hover{color:var(--band-fg)}
+.vtab[aria-selected="true"]{color:var(--band-fg);border-bottom-color:var(--beige)}
+.vtab:focus-visible{outline:2px solid var(--accent-2);outline-offset:-2px}
+.vtab svg{width:14px;height:14px}
+.gs{display:grid;gap:22px}
+.gs-top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between}
+.gs-top h2{margin:0;font-size:22px;font-weight:800}
+.gs-top .sub{font-size:12.5px;color:var(--muted)}
+.gs-acts{display:flex;gap:8px;flex-wrap:wrap}
+.gs-lock{max-width:520px;margin:30px auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:26px;display:grid;gap:12px}
+.gs-lock h2{margin:0;font-size:20px;display:flex;gap:10px;align-items:center}
+.gs-lock h2 svg{width:20px;height:20px;color:var(--accent)}
+.gs-lock p{margin:0;color:var(--muted);font-size:13.5px}
+.gs-lock input{padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:15px;width:100%}
+.gs-lock .err{color:var(--late);font-size:13px;font-weight:600}
+.gs-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.gs-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.gs-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gs-kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:14px 16px;display:grid;gap:2px;position:relative;overflow:hidden}
+.gs-kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--c,var(--line))}
+.gs-kpi .l{font-family:var(--f-label);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.gs-kpi .v{font-family:var(--f-head);font-size:26px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.gs-kpi .s{font-size:12px;color:var(--muted)}
+.gs-nav{display:flex;gap:6px;flex-wrap:wrap}
+.gs-grp{display:grid;gap:14px;scroll-margin-top:16px}
+.gs-grp>h3{margin:0;font-size:13px;font-family:var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--line);padding-bottom:6px}
+.gs-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:900px){.gs-two{grid-template-columns:minmax(0,1fr)}}
+.gs-sec table{min-width:640px}
+.gs-sec td{font-size:13.5px}
+.gs-sec tr.row td:first-child{font-weight:600}
+.gs-sec .clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gs-empty{border:1px dashed var(--line);border-radius:10px;padding:14px;color:var(--muted);font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.rag-Green,.st-ok{color:var(--done)}.rag-Amber,.st-risk{color:var(--hold)}.rag-Red,.st-off{color:var(--late)}.st-none{color:var(--open)}
+.gs-ro{font-size:12.5px;color:var(--muted);background:var(--soft);border-radius:8px;padding:8px 12px}
+.vtabs-wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));position:relative;z-index:1}
+@media print{.vtabs-wrap{display:none}}
 </style>
 </head>
 <body>
@@ -212,7 +252,7 @@ mark{background:#FFE58A;color:#111;border-radius:2px}
 .gi::before{content:"";position:absolute;inset:-10%;background-image:radial-gradient(var(--gi-line) 1px,transparent 1.2px);background-size:22px 22px;opacity:.55;
  -webkit-mask-image:radial-gradient(circle at 50% 46%,#000 0,transparent 62%);mask-image:radial-gradient(circle at 50% 46%,#000 0,transparent 62%)}
 .gi::after{content:"";position:absolute;width:calc(var(--S)*1.25);height:calc(var(--S)*1.25);left:50%;top:46%;transform:translate(-50%,-50%);border-radius:50%;
- background:radial-gradient(circle,rgba(193,168,142,.16),rgba(193,168,142,0) 62%);animation:gi-glow 17s ease-in-out both}
+ background:radial-gradient(circle,rgba(193,168,142,.16),rgba(193,168,142,0) 62%);animation:gi-glow 8s ease-in-out both}
 .gi.out{opacity:0;visibility:hidden}
 .gi.out .gi-stage{transform:translate(-50%,-50%) scale(1.06)}
 .gi-stage{position:absolute;left:50%;top:44%;width:var(--S);height:var(--S);transform:translate(-50%,-50%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -239,7 +279,7 @@ mark{background:#FFE58A;color:#111;border-radius:2px}
 .gi-cap{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:grid;justify-items:center;gap:10px;width:min(80vw,420px)}
 .gi-cap b{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gi-mute);opacity:0;animation:gi-fade .6s 3.6s forwards;text-align:center}
 .gi-bar{width:100%;height:2px;background:var(--gi-line);border-radius:2px;overflow:hidden}
-.gi-bar span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8C7663,#A48E79,#E6D8C8);transform:scaleX(0);transform-origin:left;animation:gi-load 16.7s .1s cubic-bezier(.4,0,.2,1) forwards}
+.gi-bar span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8C7663,#A48E79,#E6D8C8);transform:scaleX(0);transform-origin:left;animation:gi-load 7.7s .1s cubic-bezier(.4,0,.2,1) forwards}
 .gi-skip{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));border:1px solid rgba(164,142,121,.55);background:rgba(255,255,255,.04);color:var(--gi-ink);border-radius:999px;padding:6px 14px;font:600 12.5px/1 inherit;letter-spacing:.04em;cursor:pointer}
 .gi-skip:hover{border-color:var(--gi-gold)}
 .gi-motif{position:absolute;height:min(62vh,560px);width:auto;opacity:0;pointer-events:none;animation:gi-mo 1.6s .2s ease forwards}
@@ -278,7 +318,7 @@ mark{background:#FFE58A;color:#111;border-radius:2px}
  var done=false;function close(){if(done)return;done=true;gi.classList.add('out');document.documentElement.style.overflow='';setTimeout(function(){gi.remove();var c=document.getElementById('gi-css');if(c)c.remove();},800);}
  document.documentElement.style.overflow='hidden';
  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- setTimeout(close,reduce?2000:17000);gi.addEventListener('click',close);document.addEventListener('keydown',function k(e){if(e.key==='Escape'||e.key==='Enter'||e.key===' '){close();document.removeEventListener('keydown',k);}});
+ setTimeout(close,reduce?2000:8000);gi.addEventListener('click',close);document.addEventListener('keydown',function k(e){if(e.key==='Escape'||e.key==='Enter'||e.key===' '){close();document.removeEventListener('keydown',k);}});
 })();
 </script>
 
@@ -296,12 +336,14 @@ mark{background:#FFE58A;color:#111;border-radius:2px}
    <button class="hbtn" id="b-edit" type="button">Edit</button>
   </div>
  </div>
+ <div class="vtabs-wrap"><nav class="vtabs" id="vtabs" role="tablist" aria-label="Views" hidden><button class="vtab" type="button" role="tab" data-v="pmo" aria-selected="true">Project Management</button><button class="vtab" type="button" role="tab" data-v="gssc" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Steering Committee</button></nav></div>
 </header>
 <nav class="conav" id="conav" aria-label="Companies" hidden><div class="wrap"><div class="conav-in" id="conav-in"></div></div></nav>
 <div class="editbar" id="editbar" hidden><div class="wrap"><span><b>Edit mode is on.</b> Click any action to change it.</span><button class="btn sm" id="e-add" type="button">Add action</button><button class="btn sm ghost" id="e-import" type="button">Import Excel</button><span class="sp"></span><button class="btn sm" id="e-done" type="button">Done editing</button></div></div>
 <main>
  <div class="wrap" id="app">
   <div class="gate" id="gate"><h2>Loading the tracker…</h2><p class="note" id="gate-msg">Opening the private link.</p></div>
+  <section class="gs" id="gssc" hidden aria-label="Group Strategic Steering Committee"></section>
   <section class="kpis" id="kpis" hidden aria-label="Summary"></section>
   <div class="grid2" id="row2" hidden>
    <section class="panel" aria-labelledby="h-att">
@@ -439,7 +481,7 @@ function render(){
  $('upd').textContent='Updated '+fmtD(ud.slice(0,10))+' '+ud.slice(11,16)+' Riyadh · '+items().length+' actions across '+D.companies.length+' companies';
  $('src').textContent='Source: '+(D.source||'—')+'.';
  kpis();attention();cobars();filters();conav();table();gaps();
- $('reg-acts').hidden=true;$('editbar').hidden=!EDIT;
+ $('reg-acts').hidden=true;$('editbar').hidden=!EDIT||VIEW!=='pmo';
  $('b-edit').textContent=EDIT?'Editing…':'Edit';$('b-edit').classList.toggle('on',EDIT);
  if(ops.length&&!EDIT){$('upd').appendChild(document.createTextNode(' · '));var pb=el('b',null,ops.length+' local edit'+(ops.length===1?'':'s'));pb.style.color='#F2C26B';$('upd').appendChild(pb);}}
 function kpis(){var I=items(),K=$('kpis');K.textContent='';
@@ -643,6 +685,139 @@ async function exportX(){
  wb.views=[{activeTab:0}];
  var buf=await wb.xlsx.writeBuffer();var blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Growth Office Project Management - '+today()+'.xlsx';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);
  toast('Excel downloaded'+(ops.length?' (includes your '+ops.length+' edit'+(ops.length===1?'':'s')+')':'')+'.');}
+// ---------- v8 (13 Dec): Group Strategic Steering Committee — locked with its own password ----------
+// gssc.enc.json = {v,kdf:'PBKDF2-SHA256',it,salt,iv,ct}. The AES key comes from the committee password only,
+// so the private link alone cannot open it. Commit messages stay generic because the repo is public.
+var GF='gssc.enc.json',GKEY=null,GD=null,GSALT=null,GIT=310000,VIEW='pmo',GMSG='',GBUSY=false,GSTATE='idle';
+var PILLARS=['Business Optimization','Business Development','Venture Studio','Group Ecosystem'];
+var LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+function coOpts(){return ['Group (Mithaquna)'].concat(((D&&D.companies)||[]).filter(function(c){return c!=='MITHAQUNA';}).map(nm));}
+var GS=[
+ {k:'members',g:'meet',t:'Committee members',add:'Add member',cols:[['name','Name','text'],['role','Role on committee','select',['Chair','Vice chair','Member','Secretary','Observer']],['company','Company / function','select',coOpts],['email','Email','text']]},
+ {k:'meetings',g:'meet',t:'Meetings',add:'Add meeting',cols:[['date','Date','date'],['title','Meeting','text'],['type','Type','select',['Quarterly','Monthly','Extraordinary','Strategy workshop']],['status','Status','select',['Planned','Held','Postponed','Cancelled']],['venue','Venue','text'],['notes','Notes / minutes','textarea']]},
+ {k:'agenda',g:'meet',t:'Next meeting agenda',add:'Add agenda item',cols:[['item','Agenda item','text'],['pillar','Pillar','select',PILLARS],['presenter','Presenter','text'],['purpose','Purpose','select',['Decision','Discussion','Information']],['mins','Minutes','text']]},
+ {k:'objectives',g:'obj',t:'Holding objectives & KPIs',add:'Add objective',cols:[['pillar','Pillar','select',PILLARS],['objective','Objective','text'],['kpi','KPI','text'],['baseline','Baseline','text'],['target','Target','text'],['actual','Actual','text'],['owner','Owner','text'],['status','Status','select',['On track','At risk','Off track','Not started']]]},
+ {k:'initiatives',g:'ini',t:'Strategic initiatives',add:'Add initiative',cols:[['name','Initiative','text'],['pillar','Pillar','select',PILLARS],['company','Company','select',coOpts],['owner','Owner','text'],['stage','Stage','select',['Idea','Business case','Approved','Execution','Closed']],['rag','RAG','select',['Green','Amber','Red']],['milestone','Next milestone','text'],['due','Milestone date','date'],['notes','Notes','textarea']]},
+ {k:'decisions',g:'dec',t:'Decision log',add:'Add decision',cols:[['date','Date','date'],['decision','Decision','textarea'],['pillar','Pillar','select',PILLARS],['company','Company','select',coOpts],['owner','Owner to implement','text'],['status','Status','select',['Approved','Deferred','Rejected','Implemented']]]},
+ {k:'actions',g:'dec',t:'Committee actions',add:'Add action',cols:[['action','Action','text'],['owner','Owner','text'],['due','Due','date'],['status','Status','select',['Open','In Progress','Completed']],['source','From meeting / decision','text']]},
+ {k:'risks',g:'dec',t:'Risks & issues',add:'Add risk or issue',cols:[['title','Risk / issue','text'],['type','Type','select',['Risk','Issue']],['company','Company','select',coOpts],['impact','Impact','select',['High','Medium','Low']],['likelihood','Likelihood','select',['High','Medium','Low']],['owner','Owner','text'],['mitigation','Mitigation','textarea'],['status','Status','select',['Open','Mitigating','Closed']]]}];
+var GGRP=[['meet','Meetings & members'],['obj','Holding objectives & KPIs'],['ini','Strategic initiatives'],['dec','Decisions, actions & risks']];
+function gTemplate(){var d={v:1,title:'Group Strategic Steering Committee',updated:'',log:[]};GS.forEach(function(s){d[s.k]=[];});return d;}
+function gNorm(d){d=d||{};GS.forEach(function(s){if(!Array.isArray(d[s.k]))d[s.k]=[];});if(!Array.isArray(d.log))d.log=[];return d;}
+function nowIso(){return new Date().toISOString().replace(/\.\d+Z$/,'Z');}
+function gid(){return Math.random().toString(36).slice(2,10);}
+async function gDerive(pw,salt,it){var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+async function gEnc(obj,key,salt){var iv=crypto.getRandomValues(new Uint8Array(12));var ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(JSON.stringify(obj))));return JSON.stringify({v:1,kdf:'PBKDF2-SHA256',it:GIT,salt:u2b(salt),iv:u2b(iv),ct:u2b(ct)});}
+async function gDec(e,key){var b=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u(e.iv)},key,b64u(e.ct));return JSON.parse(new TextDecoder().decode(b));}
+function canG(){return !!(ed&&ed.token);}
+function ghH(){return {Authorization:'Bearer '+ed.token,Accept:'application/vnd.github+json'};}
+async function gFetch(){
+ if(canG()){var r=await fetch(api(GF)+'?ref=main',{cache:'no-store',headers:ghH()});if(r.status===404)return null;if(!r.ok)throw new Error('GitHub said '+r.status);var j=await r.json();return {env:JSON.parse(atob(String(j.content||'').replace(/\n/g,''))),sha:j.sha};}
+ var r2=await fetch(GF+'?nc='+Date.now(),{cache:'no-store'});if(r2.status===404)return null;if(!r2.ok)throw new Error('Could not load ('+r2.status+')');return {env:await r2.json(),sha:null};}
+async function gPut(content,sha,msg){var body={message:msg,content:btoa(content),branch:'main'};if(sha)body.sha=sha;return fetch(api(GF),{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},ghH()),body:JSON.stringify(body)});}
+async function gCheck(){GSTATE='checking';gRender();try{var f=await gFetch();GSTATE=f?'locked':'new';}catch(e){GSTATE='error';GMSG=e.message;}gRender();}
+async function gSetup(pw){if(!canG())throw new Error('Shared editing is not switched on for this link, so the page cannot be created from here.');
+ if(await gFetch())throw new Error('The Steering Committee page already exists. Unlock it with its password.');
+ var salt=crypto.getRandomValues(new Uint8Array(16)),key=await gDerive(pw,salt,GIT),d=gTemplate();d.updated=nowIso();d.log=[{at:d.updated,by:who()||'Setup',what:'Steering Committee page created'}];
+ var r=await gPut(await gEnc(d,key,salt),null,'Steering Committee: create locked page');if(!r.ok)throw new Error('Could not create the page ('+r.status+').');
+ GKEY=key;GSALT=salt;GD=d;GSTATE='open';}
+async function gUnlock(pw){var f=await gFetch();if(!f){GSTATE='new';return;}var e=f.env,salt=b64u(e.salt),it=e.it||GIT,key=await gDerive(pw,salt,it),d;
+ try{d=await gDec(e,key);}catch(x){throw new Error('That password is not correct.');}GKEY=key;GSALT=salt;GIT=it;GD=gNorm(d);GSTATE='open';}
+async function gPush(mutate,msg,newKey,newSalt){if(!canG())throw new Error('Editing is not switched on for this link.');
+ for(var a=0;a<3;a++){var f=await gFetch();if(!f)throw new Error('The page file is missing.');var d=gNorm(await gDec(f.env,GKEY));mutate(d);d.updated=nowIso();d.log=[{at:d.updated,by:who()||'Editor',what:msg}].concat(d.log||[]).slice(0,300);
+  var key=newKey||GKEY,salt=newSalt||GSALT;var r=await gPut(await gEnc(d,key,salt),f.sha,'Steering Committee: update');
+  if(r.ok){GKEY=key;GSALT=salt;GD=d;gRender();return;}
+  if(r.status!==409&&r.status!==422)throw new Error('Save failed ('+r.status+').');}
+ throw new Error('Someone else saved at the same moment. Try again.');}
+async function gRefresh(){if(!GKEY)return;try{var f=await gFetch();if(f){GD=gNorm(await gDec(f.env,GKEY));gRender();}}catch(e){}}
+function gLock(){GKEY=null;GD=null;GSALT=null;GSTATE='locked';GMSG='';gRender();}
+// view switch
+var PMO_IDS=['hbar','conav','kpis','row2','reg','gapsec','foot'];
+function setView(v){VIEW=v;try{sessionStorage.setItem('got-view',v);}catch(e){}
+ PMO_IDS.forEach(function(id){$(id).hidden=v!=='pmo';});$('editbar').hidden=v!=='pmo'||!EDIT;$('gssc').hidden=v!=='gssc';
+ $('upd').hidden=v==='gssc';document.querySelector('.brand h1').textContent=v==='gssc'?'Group Strategic Steering Committee':'Project Management';
+ document.title=v==='gssc'?'Group Strategic Steering Committee':'Growth Office Project Management';
+ $('vtabs').querySelectorAll('.vtab').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.v===v));});
+ if(v==='gssc'){if(GSTATE==='idle')gCheck();else if(GKEY)gRefresh();else gRender();}window.scrollTo({top:0});}
+// render
+function gPill(cls,txt){return el('span','pill '+cls,txt);}
+function stCls(v){return ({'On track':'st-ok','At risk':'st-risk','Off track':'st-off','Not started':'st-none','Green':'rag-Green','Amber':'rag-Amber','Red':'rag-Red','Completed':'s-done','In Progress':'s-prog','Open':'s-open','Closed':'s-done','Mitigating':'s-hold','Held':'s-done','Planned':'s-prog','Postponed':'s-hold','Cancelled':'s-open','Approved':'s-done','Implemented':'s-done','Deferred':'s-hold','Rejected':'s-open','High':'p-High','Medium':'p-Medium','Low':'p-Low'})[v]||'s-open';}
+function gLockCard(){var c=el('div','gs-lock');var h=el('h2');h.innerHTML=LOCK_SVG;
+ if(GSTATE==='checking'||GSTATE==='idle'){h.append('Steering Committee');c.append(h,el('p',null,'Checking…'));return c;}
+ if(GSTATE==='error'){h.append('Could not load');c.append(h,el('p',null,GMSG||'Try again in a moment.'));var rb=el('button','btn','Try again');rb.type='button';rb.onclick=gCheck;c.appendChild(rb);return c;}
+ var isNew=GSTATE==='new';h.append(isNew?'Set up the Steering Committee page':'Steering Committee is locked');c.appendChild(h);
+ c.appendChild(el('p',null,isNew?'Choose the committee password. Only people who know it can open this page, even if they have the private link. Use at least 12 characters; there is no way to recover a forgotten password.':'Enter the committee password to open this page.'));
+ if(isNew&&!canG()){c.appendChild(el('p','gs-ro','Shared editing is not switched on for this link, so the page cannot be created from this browser.'));return c;}
+ var f=el('form');f.style.display='grid';f.style.gap='10px';var p1=el('input');p1.type='password';p1.autocomplete=isNew?'new-password':'current-password';p1.placeholder=isNew?'New committee password':'Committee password';p1.setAttribute('aria-label',p1.placeholder);f.appendChild(p1);
+ var p2=null;if(isNew){p2=el('input');p2.type='password';p2.autocomplete='new-password';p2.placeholder='Type it again';p2.setAttribute('aria-label','Confirm password');f.appendChild(p2);}
+ var er=el('div','err');er.setAttribute('role','alert');f.appendChild(er);var b=el('button','btn',isNew?'Create and lock':'Unlock');b.type='submit';f.appendChild(b);
+ f.onsubmit=async function(e){e.preventDefault();er.textContent='';var pw=p1.value;
+  if(isNew){if(pw.length<12){er.textContent='Use at least 12 characters.';return;}if(pw!==p2.value){er.textContent='The two passwords do not match.';return;}}
+  if(!pw){er.textContent='Enter the password.';return;}b.disabled=true;b.textContent=isNew?'Creating…':'Unlocking…';
+  try{if(isNew)await gSetup(pw);else await gUnlock(pw);p1.value='';if(p2)p2.value='';gRender();if(isNew)toast('Steering Committee page created and locked.');}
+  catch(x){er.textContent=x.message;b.disabled=false;b.textContent=isNew?'Create and lock':'Unlock';}};
+ c.appendChild(f);setTimeout(function(){p1.focus();},50);return c;}
+function gKpis(){var K=el('section','gs-kpis');K.setAttribute('aria-label','Committee summary');var t=today();
+ var next=GD.meetings.filter(function(m){return m.status==='Planned'&&isDate(m.date)&&m.date>=t;}).sort(function(a,b){return a.date.localeCompare(b.date);})[0];
+ var ob=GD.objectives,on=ob.filter(function(o){return o.status==='On track';}).length,rk=ob.filter(function(o){return o.status==='At risk'||o.status==='Off track';}).length;
+ var ini=GD.initiatives,g=ini.filter(function(x){return x.rag==='Green';}).length,a=ini.filter(function(x){return x.rag==='Amber';}).length,r=ini.filter(function(x){return x.rag==='Red';}).length;
+ var ac=GD.actions.filter(function(x){return x.status!=='Completed';}),od=ac.filter(function(x){return isDate(x.due)&&x.due<t;}).length;
+ var rs=GD.risks.filter(function(x){return x.status!=='Closed';}),hi=rs.filter(function(x){return x.impact==='High';}).length;
+ [['Next meeting',next?fmtD(next.date):'Not set',next?(next.title||next.type||''):'add a planned meeting','var(--accent)'],
+  ['Members',String(GD.members.length),GD.members.filter(function(m){return m.role==='Chair';}).length?'chair named':'no chair yet','var(--beige)'],
+  ['Objectives on track',ob.length?on+'/'+ob.length:'—',rk?rk+' at risk or off track':'across all pillars','var(--done)'],
+  ['Initiatives',String(ini.length),ini.length?g+' green · '+a+' amber · '+r+' red':'none yet','var(--prog)'],
+  ['Open actions',String(ac.length),od?od+' overdue':'none overdue','var(--hold)'],
+  ['Open risks & issues',String(rs.length),hi?hi+' high impact':'none high impact','var(--late)']].forEach(function(k){var d=el('div','gs-kpi');d.style.setProperty('--c',k[3]);d.append(el('span','l',k[0]),el('span','v',k[1]),el('span','s',k[2]));K.appendChild(d);});
+ return K;}
+function gPillarPanel(){var p=el('section','panel');var ph=el('div','ph');ph.append(el('h2',null,'Holding pillars'),el('span','sub','Objectives and initiatives by Mithaquna pillar'));p.appendChild(ph);
+ var g=el('div','gaps');PILLARS.forEach(function(pl){var ob=GD.objectives.filter(function(o){return o.pillar===pl;}),ini=GD.initiatives.filter(function(x){return x.pillar===pl;});
+  var on=ob.filter(function(o){return o.status==='On track';}).length,red=ini.filter(function(x){return x.rag==='Red';}).length;
+  var c=el('div','gap');c.style.cursor='default';c.append(el('span','l',pl),el('span','v',ob.length+' / '+ini.length),el('span','l',(ob.length?on+' on track':'no objectives')+' · '+(ini.length?(red?red+' red':'no red'):'no initiatives')));g.appendChild(c);});
+ p.appendChild(g);p.appendChild(el('p','note','Numbers show objectives / initiatives. Pick a pillar when you add an objective, initiative, agenda item or decision.'));return p;}
+function gCompanyPanel(){var p=el('section','panel');var ph=el('div','ph');ph.append(el('h2',null,'Portfolio companies'),el('span','sub','Initiatives, decisions and open risks per company'));p.appendChild(ph);
+ var w=el('div','tbl'),t=el('table');t.style.minWidth='520px';t.innerHTML='<thead><tr><th>Company</th><th>Initiatives</th><th>RAG</th><th>Decisions</th><th>Open risks</th></tr></thead>';var tb=el('tbody');
+ coOpts().forEach(function(c){var ini=GD.initiatives.filter(function(x){return x.company===c;});var tr=el('tr');
+  function td(x){var d=el('td');if(x instanceof Node)d.appendChild(x);else d.textContent=x;tr.appendChild(d);}
+  td(c);td(String(ini.length));var rg=el('span');['Green','Amber','Red'].forEach(function(k){var n=ini.filter(function(x){return x.rag===k;}).length;if(n){rg.appendChild(gPill('rag-'+k,n+' '+k));rg.append(' ');}});if(!ini.length)rg.textContent='—';td(rg);
+  td(String(GD.decisions.filter(function(x){return x.company===c;}).length));td(String(GD.risks.filter(function(x){return x.company===c&&x.status!=='Closed';}).length));tb.appendChild(tr);});
+ t.appendChild(tb);w.appendChild(t);p.appendChild(w);return p;}
+function gCell(s,col,row){var v=row[col[0]]||'';var d=el('td');
+ if(col[2]==='date'){d.className='d';d.textContent=isDate(v)?fmt(v):'—';if(s.k==='actions'&&col[0]==='due'&&isDate(v)&&v<today()&&row.status!=='Completed'){d.className+=' due-late';}}
+ else if(col[2]==='select'&&v&&['status','rag','impact','likelihood','purpose'].indexOf(col[0])>=0)d.appendChild(gPill(stCls(v),v));
+ else{var x=el('div',col[2]==='textarea'?'clip':null,v||'—');if(!v)x.style.color='var(--muted)';d.appendChild(x);}return d;}
+function gSection(s){var p=el('section','panel gs-sec');var ph=el('div','ph');var rows=GD[s.k];ph.append(el('h2',null,s.t),el('span','sub',rows.length+(rows.length===1?' entry':' entries')));p.appendChild(ph);
+ var addB=null;if(canG()){addB=el('button','btn sm ghost',s.add);addB.type='button';addB.onclick=function(){gEdit(s,null);};}
+ if(!rows.length){var e=el('div','gs-empty');e.appendChild(el('span',null,'Nothing added yet.'));if(addB)e.appendChild(addB);p.appendChild(e);return p;}
+ var cols=s.cols.filter(function(c){return c[2]!=='textarea'||s.cols.length<6;});var w=el('div','tbl'),t=el('table');var th=el('thead'),hr=el('tr');cols.forEach(function(c){hr.appendChild(el('th',null,c[1]));});th.appendChild(hr);t.appendChild(th);
+ var tb=el('tbody');var list=rows.slice();var dk=(s.cols.find(function(c){return c[2]==='date';})||[])[0];if(dk)list.sort(function(a,b){return String(a[dk]||'9').localeCompare(String(b[dk]||'9'));});
+ list.forEach(function(r){var tr=el('tr','row');cols.forEach(function(c){tr.appendChild(gCell(s,c,r));});if(canG()){tr.tabIndex=0;tr.title='Click to edit';tr.onclick=function(){gEdit(s,r);};tr.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();gEdit(s,r);}};}else tr.style.cursor='default';tb.appendChild(tr);});
+ t.appendChild(tb);w.appendChild(t);p.appendChild(w);if(addB){var ra=el('div','row-acts');ra.appendChild(addB);p.appendChild(ra);}return p;}
+function gEdit(s,r){dlg(function(d){d.appendChild(el('h3',null,(r?'Edit ':'')+(r?s.t.replace(/s$/,'').toLowerCase():s.add)));var f=el('div','form');var inputs={};
+ s.cols.forEach(function(c){var n;if(c[2]==='select'){var o=typeof c[3]==='function'?c[3]():c[3];var cur=r&&r[c[0]];if(cur&&o.indexOf(cur)<0)o=o.concat([cur]);n=sel([''].concat(o),cur);}else if(c[2]==='textarea'){n=el('textarea');n.value=(r&&r[c[0]])||'';}else n=inp(r&&r[c[0]],c[2]==='date'?'date':'text');inputs[c[0]]=n;field(f,c[1],n,c[2]==='textarea'||c[0]==='objective'||c[0]==='decision'||c[0]==='name'||c[0]==='title'||c[0]==='action');});
+ d.appendChild(f);var msg=el('p','note');d.appendChild(msg);var acts=el('div','acts');
+ if(r){var del=el('button','btn warn','Delete');del.type='button';var armed=false;del.onclick=async function(){if(!armed){armed=true;del.textContent='Click again to delete';return;}del.disabled=true;msg.textContent='Deleting…';try{await gPush(function(x){x[s.k]=x[s.k].filter(function(y){return y.id!==r.id;});},'Deleted from '+s.t);close();toast('Deleted.');}catch(e){msg.textContent=e.message;del.disabled=false;}};acts.appendChild(del);}
+ var cn=el('button','btn ghost','Cancel');cn.type='button';cn.onclick=close;var sv=el('button','btn','Save');sv.type='button';
+ sv.onclick=async function(){var v={};s.cols.forEach(function(c){v[c[0]]=String(inputs[c[0]].value||'').trim().slice(0,2000);});var main=s.cols[0][0]==='date'||s.cols[0][0]==='pillar'?s.cols[1][0]:s.cols[0][0];if(!v[main]){msg.textContent='Fill in "'+s.cols.find(function(c){return c[0]===main;})[1]+'" first.';return;}
+  sv.disabled=true;msg.textContent='Saving…';try{await gPush(function(x){if(r){var y=x[s.k].find(function(z){return z.id===r.id;});if(y)Object.assign(y,v,{at:nowIso()});}else x[s.k].push(Object.assign({id:gid(),at:nowIso()},v));},(r?'Edited ':'Added to ')+s.t);close();toast('Saved for everyone with the password.');}catch(e){msg.textContent=e.message;sv.disabled=false;}};
+ acts.append(cn,sv);d.appendChild(acts);});}
+function gPwDlg(){dlg(function(d){d.appendChild(el('h3',null,'Change committee password'));d.appendChild(el('p',null,'Everyone who uses this page will need the new password. Use at least 12 characters.'));var f=el('div','form');
+ var o=inp('','password'),n1=inp('','password'),n2=inp('','password');o.autocomplete='current-password';n1.autocomplete=n2.autocomplete='new-password';field(f,'Current password',o,true);field(f,'New password',n1);field(f,'New password again',n2);d.appendChild(f);var msg=el('p','note');d.appendChild(msg);
+ var acts=el('div','acts'),cn=el('button','btn ghost','Cancel'),sv=el('button','btn','Change password');cn.type=sv.type='button';cn.onclick=close;
+ sv.onclick=async function(){msg.textContent='';if(n1.value.length<12){msg.textContent='Use at least 12 characters.';return;}if(n1.value!==n2.value){msg.textContent='The new passwords do not match.';return;}
+  sv.disabled=true;msg.textContent='Checking…';try{var f2=await gFetch();var ok=await gDerive(o.value,b64u(f2.env.salt),f2.env.it||GIT);try{await gDec(f2.env,ok);}catch(x){throw new Error('The current password is not correct.');}
+   var salt=crypto.getRandomValues(new Uint8Array(16)),key=await gDerive(n1.value,salt,GIT);await gPush(function(){},'Password changed',key,salt);o.value=n1.value=n2.value='';close();toast('Password changed. Share the new one with the committee.');}catch(e){msg.textContent=e.message;sv.disabled=false;}};
+ acts.append(cn,sv);d.appendChild(acts);});}
+function gRender(){var G=$('gssc');if(!G)return;G.textContent='';
+ if(!GD||!GKEY){G.appendChild(gLockCard());return;}
+ var top=el('div','gs-top'),tl=el('div');var u=GD.updated?new Date(Date.parse(GD.updated)+3*3600e3).toISOString():'';var sb=el('div','sub','Confidential · password protected'+(u?' · updated '+fmtD(u.slice(0,10))+' '+u.slice(11,16)+' Riyadh':''));sb.style.fontSize='13.5px';tl.appendChild(sb);
+ var ac=el('div','gs-acts');if(canG()){var pw=el('button','btn sm ghost','Change password');pw.type='button';pw.onclick=gPwDlg;ac.appendChild(pw);}var lk=el('button','btn sm','Lock');lk.type='button';lk.onclick=gLock;ac.appendChild(lk);top.append(tl,ac);G.appendChild(top);
+ if(!canG())G.appendChild(el('p','gs-ro','View only: shared editing is not switched on for this link.'));
+ G.appendChild(gKpis());
+ var nav=el('div','gs-nav');GGRP.forEach(function(g){var b=el('button','chip',g[1]);b.type='button';b.onclick=function(){var t=$('gs-'+g[0]);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});};nav.appendChild(b);});G.appendChild(nav);
+ var two=el('div','gs-two');two.append(gPillarPanel(),gCompanyPanel());G.appendChild(two);
+ GGRP.forEach(function(g){var box=el('div','gs-grp');box.id='gs-'+g[0];box.appendChild(el('h3',null,g[1]));var secs=GS.filter(function(s){return s.g===g[0];});
+  if(g[0]==='meet'){var tw=el('div','gs-two');tw.append(gSection(secs[0]),gSection(secs[2]));box.append(tw,gSection(secs[1]));}else secs.forEach(function(s){box.appendChild(gSection(s));});G.appendChild(box);});}
 // wire
 $('q').addEventListener('input',function(){st.q=this.value.trim();table();});
 $('f-poc').addEventListener('change',function(){st.poc=this.value;render();});
@@ -654,6 +829,7 @@ async function boot(){var m=/[#&]k=([A-Za-z0-9_-]+)/.exec(location.hash);
   try{R0=await fetchRemote();}catch(e){if(ed){ed=null;R0=await fetchRemote();}else throw e;}
   ops=loadOps();D=applyOps(R0,ops);try{EDIT=localStorage.getItem('got-editmode')==='1';}catch(e){}
   $('gate').hidden=true;['hbar','conav','kpis','row2','reg','gapsec','foot'].forEach(function(id){$(id).hidden=false;});render();startSync();
+  $('vtabs').hidden=false;$('vtabs').querySelectorAll('.vtab').forEach(function(b){b.onclick=function(){setView(b.dataset.v);};});var v0='';try{v0=sessionStorage.getItem('got-view')||'';}catch(e){}setView(v0==='gssc'?'gssc':'pmo');
   if(ed&&ed.token&&ops.length){publishOps().then(function(){toast('Your earlier changes are now shared with the team.');}).catch(function(){});}
   if(/[?&]setup\b/.test(location.search+location.hash.replace('#','&')))setupDlg();
  }catch(e){$('gate').querySelector('h2').textContent='This link could not open the tracker';$('gate-msg').textContent='The key in the link does not match the data, or the data could not be loaded. Check that you copied the full link.';}}
